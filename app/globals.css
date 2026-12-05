@@ -160,7 +160,6 @@ td input { min-width: 104px !important; }
   .workspace { margin: 0; }
   .topbar { min-height: 44px; }
   .hero { grid-template-columns: 1fr; }
-  .desktop-break { display: none; }
   .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 580px) {

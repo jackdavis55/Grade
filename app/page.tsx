@@ -21,7 +21,7 @@ export default function Home() {
     <section className="hero">
       <div>
         <span className="eyebrow"><span className="status-dot" /> EVENT ASSESSMENT COACH</span>
-        <h1>Event classification<br className="desktop-break" /> and investigation</h1>
+        <h1>Event Classification, Investigation &amp; Reporting</h1>
         <p>Assess event significance, identify who needs to review it, and commission a proportionate investigation. Built for senior leaders in the nuclear industry.</p>
         <div className="button-row"><Link className="button primary" href="/assessment">Start assessment <ArrowRight size={17} /></Link><Link className="button" href="/scenarios"><Layers size={17} /> Explore scenarios</Link></div>
       </div>

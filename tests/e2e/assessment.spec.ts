@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 test("explains purpose, organisational benefits and process on the landing page", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Event classification and investigation" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Event Classification, Investigation & Reporting" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Benefits for the organisation" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "How GRADE works" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Start assessment", exact: true })).toBeVisible();
