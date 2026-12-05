@@ -193,3 +193,10 @@ td input { min-width: 104px !important; }
 td .dictation-field { min-width: 190px; }
 .dictation-field .search { margin: 0; }
 .scenario-search { max-width: 360px; margin-bottom: 18px; }
+
+.sidebar-footer .commercial-return { display: block; color: white; margin-bottom: 12px; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 820px) {
+  .sidebar-footer { display: block; padding: 0; border: 0; }
+  .sidebar-footer .workspace-status { display: none; }
+  .sidebar-footer .commercial-return { margin: 4px 0 0; padding: 7px; font-size: .75rem; }
+}

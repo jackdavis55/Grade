@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
-test("explains purpose, organisational benefits and process on the landing page", async ({ page }) => {
-  await page.goto("/");
+test("explains purpose, organisational benefits and process on the demo overview", async ({ page }) => {
+  await page.goto("/demo");
   await expect(page.getByRole("heading", { name: "Event Classification, Investigation & Reporting" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Benefits for the organisation" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "How GRADE works" })).toBeVisible();

@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Bundled demo content works without environment variables. Choose one of six scenarios or start with blank inputs. Use the browser’s local time when setting the assessment clock. Identical local values in a daylight-saving overlap use the browser’s default disambiguation.
+Open http://localhost:3000 for the executive landing page or go directly to /demo. Bundled demo content works without environment variables. Choose one of six scenarios or start with blank inputs. Use the browser’s local time when setting the assessment clock. Identical local values in a daylight-saving overlap use the browser’s default disambiguation.
 
 ## Dictation
 
@@ -30,7 +30,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright starts the production build on loopback port 3105. The browser tests exercise the bundled-content path, so run them with the Supabase variables unset. They cover the landing page, scenario selection, all assessment stages, revision and acknowledgement persistence, downloads, print media, reset, mobile, keyboard, browser isolation and a network check for sample text. Unit tests cover the six expected fixtures, rule overlap, independent grade selection and budget, uncertainty, deadline anchors and timezone display, and revision history.
+Playwright starts the production build on loopback port 3105. The browser tests exercise the bundled-content path, so run them with the Supabase variables unset. They cover executive navigation and evidence links, demo access, the enquiry state, saved drafts across routes, scenario selection, all assessment stages, revision and acknowledgement persistence, downloads, print media, reset, mobile, keyboard, browser isolation and a network check for sample text. Unit tests cover the six expected fixtures, rule overlap, independent grade selection and budget, uncertainty, deadline anchors and timezone display, and revision history.
 
 ## Optional read-only Supabase content
 
@@ -48,13 +48,19 @@ npx tsc lib/grade/fixtures.ts --module commonjs --target es2022 --outDir "$grade
 NODE_PATH="$PWD/node_modules" node scripts/seed.mjs "$grade_seed_dir/fixtures.js" > supabase/seed.sql
 ```
 
+## Executive pages and enquiries
+
+The commercial landing page is at `/`, the enterprise article is at `/enterprise`, and the anonymous demonstration starts at `/demo`. Edit marketing copy and evidence in `lib/content/enterprise.ts`. The existing assessment, scenario and reference URLs stay the same.
+
+Set `NEXT_PUBLIC_GRADE_CONTACT_EMAIL` in `.env.local` or Vercel only after the owner verifies the public business address. Restart the development server or rebuild the production app after changes. With an address configured, the enterprise enquiry section opens the visitor’s email client with a generic subject. Without an address, it displays a pending message. When testing a configured enquiry, pass the same address in the shell environment for both the production build and Playwright.
+
 ## Vercel setup
 
-Import a repository containing the application into Vercel with the Next.js preset. Select a Node.js runtime compatible with the package, use the default npm install and build commands, and add the same optional public variables in the intended Vercel environments. Keep confidential originals and internal design material out of a public repository. The bundled mode is deployable with an empty environment. This workspace has no deployment or configured remote database.
+Import a repository containing the application into Vercel with the Next.js preset. Select a Node.js runtime compatible with the package, use the default npm install and build commands, and add the optional public Supabase and verified business contact variables in the intended Vercel environments. Keep confidential originals and internal design material out of a public repository. The bundled mode is deployable with an empty environment. This workspace has no deployment or configured remote database.
 
 ## Architecture and assumptions
 
-- `app/` contains the six App Router pages and shared application chrome. The assessment and leadership brief share `/assessment`.
+- `app/` contains the commercial and demonstration route groups and their layouts. The assessment and leadership brief share `/assessment`.
 - `components/` contains the browser wizard, scenario search and comparison, and printable leadership brief. Native controls provide keyboard and assistive-technology semantics.
 - `lib/grade/` contains Zod schemas, deterministic DEMO-1 rules, fixtures, UTC calculations for demo targets, browser revision snapshots and export transformations. Rules evaluate numeric consequence and repeat inputs. Notes serve as recorded context.
 - The wizard saves one draft and up to 30 revisions per browser profile. It preserves existing actions when rules or anchors change and flags affected actions for review. The cap blocks another revision so the user can export the history. A scenario replacement and reset both require confirmation.
