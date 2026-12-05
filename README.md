@@ -17,7 +17,7 @@ Open http://localhost:3000. Bundled demo content works without environment varia
 
 ## Dictation
 
-Select **Dictation** beside a free-text field, speak sample text, then select it again to stop. Dictation appends text to the field. It uses on-device English speech recognition, preferring UK English where available, which requires browser support and microphone permission. The browser may need to download a language pack on first use. Typing remains available on every device.
+Select **Dictation** beside a free-text field. Confirm the audio notice the first time you start dictation in a tab, allow microphone access if prompted, and speak sample details only. GRADE uses the browser’s speech service in UK English, including Safari’s WebKit implementation where available. The browser may send audio to its speech provider and may need an internet connection. Final text is appended when dictation ends. In unsupported browsers, the button focuses the field for typing or keyboard dictation. On Mac, enable Dictation in System Settings → Keyboard, then use your configured shortcut or choose Edit → Start Dictation with the field focused.
 
 ## Verification
 
@@ -60,5 +60,5 @@ Import a repository containing the application into Vercel with the Next.js pres
 - The wizard saves one draft and up to 30 revisions per browser profile. It preserves existing actions when rules or anchors change and flags affected actions for review. The cap blocks another revision so the user can export the history. A scenario replacement and reset both require confirmation.
 - “Implemented” records action completion while leaving effectiveness unresolved. The assessment suggests scope from the calculated grade. Users can choose their own investigation type and illustrative budget.
 - A local review carries no default budget, and selecting a grade or budget does not change threshold matches. A scenario comparison presents qualitative fixture impacts only.
-- INES is an educational reference. Reporting decisions, operational response and live integrations belong to approved systems. The review handover is a standalone local JSON download. Assessment data, including optional notes, stays in browser storage and local exports.
+- INES is an educational reference. Reporting decisions, operational response and live integrations belong to approved systems. The review handover is a standalone local JSON download. GRADE stores completed field values in the browser and generates exports locally. Browser-managed speech processing follows the dictation notice above.
 - The production scripts use Next.js with Webpack to build in environments where subprocess port binding is restricted. The pinned Next.js package provides the locally loaded Geist font.

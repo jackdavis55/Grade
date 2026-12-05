@@ -43,6 +43,6 @@ export default function Home() {
       <ol className="process-grid">{process.map(([title, description]) => <li key={title}><strong>{title}</strong><p>{description}</p></li>)}</ol>
       <Link className="text-link" href="/assessment">Start the eight-stage assessment <ArrowRight size={16} /></Link>
     </section>
-    <section className="card home-privacy"><ShieldCheck size={21} /><div><strong>Your assessment stays in this browser</strong><p>The workspace stores your assessment locally and generates exports in your browser.</p></div></section>
+    <section className="card home-privacy"><ShieldCheck size={21} /><div><strong>Browser storage and local exports</strong><p>GRADE stores field values in this browser. If you use dictation, your browser may send microphone audio to its speech provider.</p></div></section>
   </>;
 }
